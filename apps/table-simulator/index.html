@@ -95,7 +95,24 @@ a{color:inherit;text-underline-offset:3px}
 .seat.s0{left:4%;bottom:15%}
 .seat.s1{left:36%;bottom:3%}
 .seat.s2{right:4%;bottom:15%}
-.hands{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;align-items:flex-end;min-height:calc(var(--cw)*1.4 + 30px);transform:scale(var(--fit,1));transform-origin:50% 100%;transition:transform .25s}
+/* seats by the number of players (data-seats on :root, from TableView.render): empty seats go, the rest spread out,
+   and the cards grow: alone the dealer's cards and yours as far as the table height allows (--zfit from TableView.fit),
+   two players by 15%. --cwb carries the size before the zoom. */
+:root{--zd:1;--zm:1;--zo:1}
+.dealer{--cwb:var(--cw)}#dealerCards{--cw:calc(var(--cwb)*var(--zd))}
+.seat.s1{--zh:var(--zm)}.seat:not(.s1){--zh:var(--zo)}
+.hands{--cwb:var(--cw)}.hand{--cw:calc(var(--cwb)*var(--zh,1))}
+:root:is([data-seats="1"],[data-seats="2"]) .seat.empty{display:none}
+:root[data-seats="1"]{--zd:var(--zfit,1);--zm:var(--zfit,1)}
+:root[data-seats="1"] .seat.s1{left:22%;width:56%}
+/* alone the totals sit beside the cards (the dealer's stays centred under the rack), so the cards can take the height */
+:root[data-seats="1"] .dealer .bw{position:absolute;left:100%;bottom:0;margin-left:8px}
+:root[data-seats="1"] .seat.s1 .hands:not(.two):not(.many) .hand{position:relative}
+:root[data-seats="1"] .seat.s1 .hands:not(.two):not(.many) .bw{position:absolute;left:100%;bottom:5px;margin-left:8px}
+:root[data-seats="2"]{--zd:1.15;--zm:1.15;--zo:1.15}
+:root[data-seats="2"] .seat.s1{left:17%;width:32%;bottom:6%}
+:root[data-seats="2"] .seat.s2{right:17%;width:32%;bottom:6%}
+.hands{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;align-items:flex-end;min-height:calc(var(--cw)*var(--zh,1)*1.4 + 30px);transform:scale(var(--fit,1));transform-origin:50% 100%;transition:transform .25s}
 .hands.two{--cw:clamp(40px,calc(var(--tw)*.055),120px);gap:8px}
 .hands.many{--cw:clamp(32px,calc(var(--tw)*.045),100px);gap:6px}
 .hand{display:grid;justify-items:center;gap:5px;padding:5px;border-radius:12px;transition:background .25s,box-shadow .25s}
@@ -356,6 +373,30 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 .hfil button{min-height:40px;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-weight:600}
 .hfil button em{font-style:normal;color:var(--mute);margin-left:6px;font-variant-numeric:tabular-nums}
 .hfil button[aria-pressed=true]{background:linear-gradient(180deg,#ffe08a,#e2a92b);color:#2a1a00;border-color:transparent}
+/* weak spots: the chart's shape, one cell per hand and dealer card */
+.wkf{display:flex;gap:6px;margin:2px 0 8px}
+.wkf button{min-height:36px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-weight:600;font-size:14px}
+.wkf button[aria-pressed=true]{background:var(--kg);color:#04210f;border-color:var(--kg)}
+.wks{margin:0 0 6px}
+.db h4{margin:10px 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.wkl li{padding:0}
+.wkt{display:block;width:100%;padding:7px 0;border:0;background:none;text-align:left;cursor:pointer}
+.wkt span{color:var(--mute);font-size:14px}
+.wk{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.wk th{padding:0;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+.wk thead th{padding-bottom:1px}
+.wk th:first-child{width:40px;text-align:left}
+.wk .wg th{padding:8px 0 1px;text-align:left;font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--ink)}
+.wk td{height:24px;padding:0;border-radius:5px;background:rgba(255,255,255,.045)}
+.wk td button{display:block;width:100%;height:24px;padding:0;border:0;border-radius:5px;font-size:13px;font-weight:700;line-height:1;color:#fff;cursor:pointer}
+.wk td button.ok{background:rgba(47,180,102,.38)}
+.wk td button.on{outline:2px solid var(--gold);outline-offset:1px}
+.wk td button:focus-visible,.wkt:focus-visible,.wkf button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wk tr.wkr td{height:auto;padding:7px 10px;background:rgba(243,197,82,.09);box-shadow:inset 0 0 0 1px rgba(243,197,82,.35);font-size:14px;line-height:1.35}
+.wk tr.wkr .ghost{margin-top:6px}
+.wkk{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 0;font-size:12px;color:var(--mute)}
+.wkk i{display:inline-block;width:13px;height:13px;margin-right:5px;border-radius:4px;vertical-align:-2px}
+@media(pointer:coarse){.wk td,.wk td button{height:28px}}
 .hfil button[aria-pressed=true] em{color:#5a3d00}
 .hhead,.hr{display:grid;grid-template-columns:84px minmax(0,2fr) minmax(0,1.3fr) 118px 104px minmax(0,1.5fr);gap:12px;align-items:center}
 .hhead{padding:0 16px 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -425,6 +466,11 @@ body{-webkit-tap-highlight-color:transparent}
   .cards:has(.dbl){padding-right:calc(var(--cw)*.4)}.seat.s2 .cards:has(.dbl){translate:calc(var(--cw)*-.18)}
   /* your hand and the dealer's get the biggest cards the table height allows */
   .dealer,.seat.s1 .hands:not(.two):not(.many){--cw:max(clamp(36px,min(14.2vw,calc((var(--R) - 190px)/4.2)),66px),min(17.5vw,calc((var(--R) - 215px)/4.2)))}
+  /* alone: your hand takes the room of the empty seats; two players: you on the left, Player 1 on the right */
+  :root[data-seats="1"] .seat.s1{left:10%;width:80%}
+  :root[data-seats="2"]{--zd:1;--zm:1;--zo:1.2}
+  :root[data-seats="2"] .seat.s1{left:3%;width:52%;bottom:3%}
+  :root[data-seats="2"] .seat.s2{right:2%;width:42%;bottom:6%}
   .dock{margin-top:6px;gap:6px;padding-bottom:6px}
   .dock>.panel{padding:8px 10px;border-radius:15px}
   .dock>.coachp{order:-1;position:relative;padding:6px 34px 6px 12px;cursor:pointer}
@@ -493,6 +539,10 @@ body{-webkit-tap-highlight-color:transparent}
   .felt{inset:10px;border-radius:18px 18px 46% 46%/18px 18px 27% 27%}
   .print{top:4%}
   .seat{width:31%}.seat.s0{left:1%;bottom:12%}.seat.s1{left:34.5%;bottom:2%}.seat.s2{right:1%;bottom:12%}
+  :root[data-seats="1"] .seat.s1{left:20%;width:60%}
+  :root[data-seats="2"]{--zd:1.12;--zm:1.12;--zo:1.12}
+  :root[data-seats="2"] .seat.s1{left:13%;width:36%;bottom:4%}
+  :root[data-seats="2"] .seat.s2{right:13%;width:36%;bottom:4%}
   .sl{font-size:12px;padding:1px 6px}
   .dock{grid-column:2;grid-row:2;margin:0;max-width:none;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;overflow:auto;overscroll-behavior:contain;padding:2px max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 4px}
   .dock>.panel{padding:10px 12px;border-radius:16px}
@@ -666,6 +716,8 @@ body{-webkit-tap-highlight-color:transparent}
       <div id="rtpbox"></div>
       <h3>Accuracy</h3>
       <div id="rec"></div>
+      <h3>Weak spots</h3>
+      <div id="wkbox"></div>
       <h3>Breaking the rules: you vs the chart</h3>
       <div id="cfbox"></div>
       <p><button class="ghost" id="openHist">Open hand history</button></p>
@@ -1486,6 +1538,21 @@ const TableView={
     if(cs.length===h.cards.length&&(h.bj||(h.cards.length===2&&t===21&&!h.split))) return '<span class="tb bj">BJ</span>';
     return `<span class="tb">${t>21?'Bust':t}</span>`; // the felt shows the number only; "soft" is for the explanations
   },
+  /* Alone at the table the dealer's cards and yours grow as far as the height between them allows: room = from the top of the
+     dealer's cards to the bottom of your hand (neither moves with the zoom), less your hand's frame, the step of the second
+     cards and room for two more cards on each side. At most 1.5×, and a card stays under a quarter of the screen width.
+     Worked out on the betting screen and when the screen or the players change, never in the middle of a hand. */
+  fitKey:'',
+  fit(){
+    const R=document.documentElement,n=R.dataset.seats,key=`${n}|${innerWidth}x${innerHeight}`;
+    if(key===TableView.fitKey&&G.phase!=='bet')return;TableView.fitKey=key;
+    if(n!=='1'){R.style.removeProperty('--zfit');return}
+    const z0=parseFloat(R.style.getPropertyValue('--zfit'))||1,dc=$('#dealerCards'),hs=$('.seat.s1 .hands');
+    const cw=parseFloat(getComputedStyle(dc).minHeight)/1.4/z0,room=hs.getBoundingClientRect().bottom-$('.dealer').getBoundingClientRect().top;
+    if(!(cw>0)||!(room>0))return;
+    const z=Math.max(1,Math.min(1.5,(room-52)/(2.8*cw),innerWidth*.25/cw));
+    if(Math.abs(z-z0)>.005||!R.style.getPropertyValue('--zfit'))R.style.setProperty('--zfit',z.toFixed(3));
+  },
   /* Simple view: names, bets, streaks and totals only; RTP, profit and the house show at the end of a hand. Detailed: always. */
   view(){
     const d=S.view==='detail',b=$('#btnView');document.documentElement.dataset.view=d?'detail':'simple';
@@ -1501,6 +1568,8 @@ const TableView={
     const dt=$('#dealerTot');
     if(dl.length){const sh=dl.filter(Cards.shown);dt.hidden=!sh.length;if(sh.length<dl.length){if(sh.length===1){const v=val(sh[0]);dt.textContent=v===11?'A':String(v)}else if(sh.length)dt.textContent=String(tot(sh).t)}else{const {t}=tot(dl);dt.textContent=t>21?'Bust':isBJ(dl)?'BJ':String(t)}}else dt.hidden=true;
     const present=G.ord||Game.order();
+    if(document.documentElement.dataset.seats!==String(present.length))document.documentElement.dataset.seats=present.length;
+    TableView.fit();
     [0,1,2].forEach(i=>{
       const el=TableView.seats[i],s=G.seats[i],on=present.includes(i),me=i===1;
       el.classList.toggle('empty',!on);
@@ -1841,7 +1910,7 @@ const StatsView={
     {const H=STATS.house(),row=(l,k,r,pf=r[1]-r[0])=>`<tr><th>${l}</th><td>${STATS.game(k).toFixed(2)}%</td><td><b>${rtpTxt(r)}</b></td><td>${eur(r[0])}</td><td class="${pfC(pf)}">${r[0]||pf?pfT(pf):'–'}</td></tr>`,bt=i=>[S.botst[i].b||0,S.botst[i].w||0];
     const late=[0,2].some(i=>Math.abs(S.botst[i].net-((S.botst[i].w||0)-(S.botst[i].b||0)))>.01);
     $('#rtpbox').innerHTML=`<table class="cft rtt"><thead><tr><th></th><th>Game</th><th>RTP</th><th>Bet</th><th>Profit</th></tr></thead><tbody>${row('You',"m",S.rt.m)}${SIDE.map(([k,l])=>row('You · '+(k==='pp'?'Pairs':l),k,S.rt[k])).join('')}${row('Player 1','m',bt(2),S.botst[2].net)}${row('Player 2','m',bt(0),S.botst[0].net)}<tr class="pf"><th>House keeps</th><td>${H.exp.toFixed(2)}%</td><td><b>${H.b?pctM(H.keeps):'–'}</b></td><td>${eur(H.b)}</td><td class="${pfC(H.win)}">${H.b||H.win?pfT(H.win):'–'}</td></tr></tbody></table>${H.b?`<p>By the odds, your bets so far should have cost about <b>${eur(Math.round(STATS.expLoss()))}</b> (you are at <b>${pfT(S.tot.net)}</b>), and the house should have won about <b>${eur(Math.round(H.b*H.exp/100))}</b> (it is at <b>${pfT(H.win)}</b>). Profits count every hand, also one left unfinished by closing the page (its bet is lost); a bankroll reset does not change them.</p>`:''}<p class="mute">RTP is the share of the bets a game pays back on average. "Game" is the long-run figure for this table (${S.decks} decks, dealer ${S.s17?'stands on':'hits'} soft 17, ${S.sur?'with':'no'} surrender), every hand by the chart, flat bets. "RTP" is what the bets have paid back so far, doubles, splits and insurance included; over a few hundred hands it is mostly luck. The house keeps what is left of everybody's bets.${late?' Profits of Players 1 and 2 include their earlier hands; their bets and RTP are counted from the hand this table was added.':''}</p>`}
-    StatsView.cf();
+    StatsView.cf();WeakView.render();
     $('#miss').innerHTML=S.miss.length?S.miss.slice(0,10).map(StatsView.missLi).join(''):'<li class="mute">No mistakes yet.</li>';
     $('#exams').innerHTML=S.exams.length?S.exams.slice(0,6).map(r=>`<li><b>${new Date(r.t).toLocaleDateString('en-GB')}</b> · decisions ${r.dec[0]}/${r.dec[1]}, count ${r.cnt[0]}/${r.cnt[1]}, bets ${r.bet[0]}/${r.bet[1]}<br><span>Bankroll ${r.net>=0?'+':'−'}${eur(Math.abs(r.net))}</span></li>`).join(''):'<li class="mute">No exams yet. Pick "Exam" at the top: 20 hands, report at the end.</li>';
   }
@@ -1854,9 +1923,11 @@ const HistoryView={
   f:'all',n:50, // the filter in use, how many rows are shown
   cards:str=>str?str.split(' ').map(c=>`<span class="mc${/[♥♦]/.test(c)?' r':''}">${c}</span>`).join(' '):'',
   FILTERS:[['all','All hands',()=>true],['rb','Rule broken',r=>!!r.c],['mis','Any mistake',r=>!!r.c||r.x.some(x=>x[1]!==x[2]||x[3])||(r.id&&!r.id[1])||(r.k&&!r.k[1])],['win','Wins',r=>r.y>0],['loss','Losses',r=>r.y<0]],
+  cell:null, // a cell of the weak-spot chart, as an extra filter
+  fil(){const c=HistoryView.cell;return c?HistoryView.FILTERS.concat([['cell',WeakView.name(c),r=>(r.x||[]).some(x=>{const k=WeakView.key(x[0]);return !!k&&k.id===c})]]):HistoryView.FILTERS},
   open(open,f){
     const p=$('#histPg');
-    if(open){if(f)HistoryView.f=f;HistoryView.n=50;HistoryView.render();p.hidden=false;document.body.style.overflow='hidden';SND.play('click');$('#histClose').focus({preventScroll:true});p.scrollTop=0}
+    if(open){if(f){if(f.startsWith('cell:')){HistoryView.cell=f.slice(5);f='cell'}else HistoryView.cell=null;HistoryView.f=f}HistoryView.n=50;HistoryView.render();p.hidden=false;document.body.style.overflow='hidden';SND.play('click');$('#histClose').focus({preventScroll:true});p.scrollTop=0}
     else{p.hidden=true;document.body.style.overflow='';$('#btnHist').focus({preventScroll:true})}
   },
   detail(r){
@@ -1884,7 +1955,7 @@ const HistoryView={
     return `<article class="he${r.c?' rbk':''}"><button class="hr" aria-expanded="false"><div class="hid"><b>#${r.n}</b><span>${dy} ${tm} · TC ${sg(r.tc)}</span></div><div class="hyou">${you}</div><div class="hdlr hdl2"><span class="hdl">Dealer</span>${mcs(r.d[0])} <span class="hp">${r.d[2]?'BJ':r.d[1]>21?'Bust':r.d[1]}</span></div><div class="hbw"><span>Bet</span> ${eur(r.b)}<br><span>Win</span> ${eur(r.w)}</div><div class="hnet ${r.y>0?'gp':r.y<0?'gn':''}">${r.y?sgE(r.y):'Push'}</div><div class="hnt">${nb.join('')}</div></button><div class="hd" hidden>${HistoryView.detail(r)}</div></article>`;
   },
   render(){
-    const L=S.hlog,f=S.cf,df=f.you-f.rule,cls=v=>v>0?'gp':v<0?'gn':'',F=HistoryView.FILTERS,HF=HistoryView.f,HN=HistoryView.n;
+    const L=S.hlog,f=S.cf,df=f.you-f.rule,cls=v=>v>0?'gp':v<0?'gn':'',F=HistoryView.fil(),HF=HistoryView.f,HN=HistoryView.n;
     const net=L.reduce((a,r)=>a+r.y,0),dn=L.reduce((a,r)=>a+r.x.length,0),dk=L.reduce((a,r)=>a+r.x.filter(x=>x[1]===x[2]&&!x[3]).length,0);
     $('#hSum').innerHTML=`<div class="lead"><span>Effect of breaking the rules</span><b class="${cls(df)}">${f.n?sgE(df):'–'}</b><i>Your way ${sgE(f.you)} · by the rule ${sgE(f.rule)}</i></div><div><span>Hands off the chart</span><b>${f.n}</b><i>did better ${f.better} · worse ${f.worse} · no difference ${f.same}</i></div><div><span>Result of these hands</span><b class="${cls(net)}">${L.length?sgE(net):'–'}</b><i>${L.length} hand${L.length===1?'':'s'} in the history (latest 1,000 kept)</i></div><div><span>Plays by the chart</span><b>${dn?Math.round(dk/dn*100)+'%':'–'}</b><i>${dk} of ${dn} decisions right first time</i></div>`;
     $('#hFil').innerHTML=F.map(([k,l,fn])=>`<button data-f="${k}" aria-pressed="${HF===k}">${l}<em>${L.filter(fn).length}</em></button>`).join('');
@@ -1904,6 +1975,77 @@ const HistoryView={
   }
 };
 
+/* ---------- weak spots: every decision in the hand history on the chart's grid, red where you went off the chart.
+   A decision counts as a mistake when the first try was off the chart, also when the coach stopped it and you corrected it.
+   Its price is the expected cost in share of the bet (the EV block, today's rules, the count only with deviations on). ---------- */
+const WeakView={
+  n:100,sel:null,cc:{}, // hands looked at (0: the whole history), the cell open, costs already worked out
+  ROWS:[['Hard',[8,9,10,11,12,13,14,15,16,17].map(t=>['H'+t,t===8?'≤8':t===17?'17+':String(t)])],
+    ['Soft',[13,14,15,16,17,18,19,20].map(t=>['S'+t,'A,'+(t-11)])],
+    ['Pairs',[2,3,4,5,6,7,8,9,10,11].map(v=>{const r=v===11?'A':String(v);return ['P'+v,r+','+r]})]],
+  // the decision's text ("10,6 (16) vs 10", "A,7 (soft 18) vs 9", "8,8 (pair) vs A") → its cell
+  key(d){
+    const m=/^([^ ]+) \((pair|soft \d+|\d+)\) vs (10|[2-9]|A)$/.exec(d||'');if(!m)return null;
+    const vals=m[1].split(',').map(r=>r==='A'?11:['10','J','Q','K'].includes(r)?10:+r),col=UP.indexOf(m[3]);
+    if(vals.some(v=>!(v>=2&&v<=11)))return null;
+    let row;
+    if(m[2]==='pair')row='P'+vals[0];
+    else if(m[2].startsWith('soft')){const t=+m[2].slice(5);if(t<13||t>20)return null;row='S'+t}
+    else row='H'+Math.min(17,Math.max(8,+m[2]));
+    return {id:row+'-'+col,row,col,vals,up:col===9?11:col+2};
+  },
+  name(id){
+    const [row,col]=id.split('-'),k=row[0],t=+row.slice(1);
+    return (k==='H'?`Hard ${t===8?'8 or less':t===17?'17 or more':t}`:k==='S'?`Soft ${t} (A,${t-11})`:t===11?'A,A':`${t},${t}`)+` vs ${UP[+col]}`;
+  },
+  // what the wrong play costs on average, per unit bet
+  cost(k,pick,rule,tc){
+    const R=Rules.from(S),t=S.dev?(+tc||0):0,ck=[k.vals.join(),k.up,pick,rule,t,R.s17,R.peek].join('|');
+    if(ck in WeakView.cc)return WeakView.cc[ck];
+    let v=0;
+    try{const two=k.vals.length===2,o=evPlaysV(k.vals,k.up,{canDouble:two,canSplit:two&&k.vals[0]===k.vals[1],canSur:two,das:true,s17:R.s17,tc:t,np10:!R.p10,npA:!R.pA});if(o[rule]!=null&&o[pick]!=null)v=Math.max(0,o[rule]-o[pick])}catch(e){}
+    return WeakView.cc[ck]=v;
+  },
+  data(){
+    const L=WeakView.n?S.hlog.slice(0,WeakView.n):S.hlog,M={};let n=0,w=0;
+    for(const r of L)for(const x of r.x||[]){
+      const k=WeakView.key(x[0]);if(!k)continue;
+      const c=M[k.id]||(M[k.id]={k,n:0,w:0,pick:{},rule:{},cost:0}),bad=x[3]||(x[1]!==x[2]?x[1]:0);
+      c.n++;n++;c.rule[x[2]]=(c.rule[x[2]]||0)+1;
+      if(bad){c.w++;w++;c.pick[bad]=(c.pick[bad]||0)+1;c.cost+=WeakView.cost(k,bad,x[2],r.tc)}
+    }
+    return {M,n,w,hands:L.length};
+  },
+  acts:o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`<b>${ACTN[a][0]}</b>${n>1?` ×${n}`:''}`).join(', '),
+  price:c=>{const a=c.cost/c.w;return a>=.001?`about ${(a*100).toFixed(1)}% of the bet each time`:'costs next to nothing'},
+  render(){
+    const box=$('#wkbox');if(!box)return;
+    const W=WeakView,D=W.data(),M=D.M,all=S.hlog.length;
+    if(W.sel&&!M[W.sel])W.sel=null;
+    const fil=all>100?`<div class="wkf" role="group" aria-label="Hands looked at"><button data-n="100" aria-pressed="${W.n===100}">Last 100 hands</button><button data-n="0" aria-pressed="${!W.n}">All ${all}</button></div>`:'';
+    if(!D.n){box.innerHTML=fil+'<p class="mute">No decisions yet. Every play you make lands on a chart here, and the cells where you went off the chart turn red.</p>';return}
+    const top=Object.values(M).filter(c=>c.w).sort((a,b)=>b.cost-a.cost||b.w-a.w||b.w/b.n-a.w/a.n).slice(0,5);
+    const head=`<p class="wks">${D.n} decision${D.n>1?'s':''} in ${W.n&&all>W.n?`the last ${W.n} hands`:`${D.hands} hand${D.hands>1?'s':''}`}: <b class="${D.w?'gn':'gp'}">${D.w} off the chart</b> (${Math.floor((D.n-D.w)/D.n*100)}% by the chart).</p>`;
+    const tops=top.length?`<h4>Your weakest spots</h4><ul class="ml wkl">${top.map(c=>`<li><button class="wkt" data-c="${c.k.id}"><b>${W.name(c.k.id)}</b> · ${c.w} of ${c.n} off the chart<br><span>You played ${W.acts(c.pick)}; the chart says ${W.acts(c.rule)} · ${W.price(c)}</span></button></li>`).join('')}</ul>`:'<p class="gp">No mistakes in these hands: every play by the chart.</p>';
+    const det=c=>`<tr class="wkr"><td colspan="11"><b>${W.name(c.k.id)}</b>: ${c.n} decision${c.n>1?'s':''}, ${c.w?`<b class="gn">${c.w} off the chart</b>${c.n>1?` (${Math.round(c.w/c.n*100)}%)`:''}`:'<b class="gp">all by the chart</b>'}.<br>${c.w?`You played ${W.acts(c.pick)}; the chart says ${W.acts(c.rule)}. ${c.cost/c.w>=.001?`Each of these mistakes costs ${W.price(c).replace(' each time','')} on average.`:'By the odds these mistakes cost next to nothing.'}`:`The chart says ${W.acts(c.rule)}.`}<br><button class="ghost" data-h="${c.k.id}">Show these hands</button></td></tr>`;
+    const cell=(row,i)=>{const id=row+'-'+i,c=M[id];if(!c)return '<td></td>';const lab=`${W.name(id)}: ${c.w?`${c.w} of ${c.n} off the chart`:`${c.n} by the chart`}`;
+      return `<td><button data-c="${id}" class="${c.w?'bad':'ok'}${W.sel===id?' on':''}"${c.w?` style="background:rgba(229,72,77,${(.32+.68*c.w/c.n).toFixed(2)})"`:''} aria-label="${lab}" aria-expanded="${W.sel===id}" title="${lab}">${c.w||''}</button></td>`};
+    const sr=W.sel&&W.sel.split('-')[0];
+    const grid=`<table class="wk"><thead><tr><th>Dealer</th>${UP.map(u=>`<th>${u}</th>`).join('')}</tr></thead>${W.ROWS.map(([g,rows])=>`<tbody><tr class="wg"><th colspan="11">${g}</th></tr>${rows.map(([row,l])=>`<tr><th>${l}</th>${UP.map((_,i)=>cell(row,i)).join('')}</tr>${row===sr?det(M[W.sel]):''}`).join('')}</tbody>`).join('')}</table>`;
+    box.innerHTML=fil+head+tops+grid+`<p class="wkk"><span><i style="background:rgba(255,255,255,.045)"></i>not played</span><span><i style="background:rgba(47,180,102,.38)"></i>all by the chart</span><span><i style="background:rgba(229,72,77,.5)"></i><i style="background:rgba(229,72,77,1)"></i>off the chart (number: mistakes, the redder the more often)</span></p>`;
+  },
+  bind(){
+    $('#wkbox').addEventListener('click',e=>{
+      const W=WeakView,n=e.target.closest('[data-n]'),c=e.target.closest('[data-c]'),h=e.target.closest('[data-h]');
+      if(n){W.n=+n.dataset.n;W.sel=null;SND.play('click');W.render();return}
+      if(h){Menu.open(false);HistoryView.open(true,'cell:'+h.dataset.h);return}
+      if(!c)return;
+      const id=c.dataset.c;W.sel=W.sel===id&&!c.classList.contains('wkt')?null:id;SND.play('click');W.render();
+      const b=$(`#wkbox .wk [data-c="${id}"]`);if(b){b.focus({preventScroll:true});if(W.sel&&b.scrollIntoView)b.closest('tr').nextElementSibling.scrollIntoView({block:'nearest'})}
+    });
+  }
+};
+
 /* ---------- layout: phones keep the stats and the mode under the controls; wider screens have them in the top bar, in the same order ---------- */
 const Layout={
   w:0,
@@ -1915,7 +2057,7 @@ const Layout={
   // measured only at the top of the page, so the table never resizes while you scroll to the stats
   vh(){if(Layout.w===innerWidth&&scrollY>4)return;Layout.w=innerWidth;document.documentElement.style.setProperty('--vh',innerHeight+'px')},
   init(){
-    Layout.vh();addEventListener('resize',Layout.vh);
+    Layout.vh();addEventListener('resize',()=>{Layout.vh();TableView.fit()});
     if(!window.matchMedia)return;
     const m=matchMedia('(max-width:600px)');Layout.place(m.matches);
     if(m.addEventListener)m.addEventListener('change',e=>Layout.place(e.matches));
@@ -2358,7 +2500,7 @@ const Game={
   },
   start(){
     S=normalize(store.get(KEY));
-    Layout.init();TableView.build();Cards.fan();Menu.sync();Bets.bind();Game.bind();Coach.bind();HistoryView.bind();Menu.bind();Game.newShoe();
+    Layout.init();TableView.build();Cards.fan();Menu.sync();Bets.bind();Game.bind();Coach.bind();HistoryView.bind();WeakView.bind();Menu.bind();Game.newShoe();
     $('#spSub').textContent=`Bankroll ${eur(S.bank)} · ${S.rounds?`${S.rounds} hands played`:'first visit'}${window.matchMedia&&matchMedia('(pointer:coarse)').matches?'':' · press Enter'}`;
     $('#play').addEventListener('click',Game.play);
     const un=Game.closePend();
