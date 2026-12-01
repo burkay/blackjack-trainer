@@ -14,16 +14,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE a polished casino game that teaches: rich table, quiet coaching
-   IDEA a real teal training table under a spotlight: leather rail, chip rack, shoe, discard tray, printed arcs
+   IDEA a live-casino table seen from the players' side: tilted green felt, polished wood rail, seats on an arc, chip rack, shoe, discard tray, printed arcs
    PICTURE the felt fills the screen; cards fly from the shoe and flip, chips are thrown and paid, the dealer sweeps
-   COLOUR fixed night room #05110f, teal felt, walnut leather rail, gold accents; actions keep the strategy chart colours
+   COLOUR fixed night room, green felt, reddish polished wood rail, yellow print, gold accents; actions keep the strategy chart colours
    TYPE Barlow Condensed 800/700 for display and numbers + Barlow for text
    LAYOUT top bar, table, control dock (controls left, coach right); settings and stats in a side drawer. Phone: same order, stacked dock */
 :root{color-scheme:dark;--ink:#eef6f3;--mute:#9fb8b3;--glass:rgba(9,26,24,.86);--line:rgba(255,255,255,.12);--gold:#f3c552;--gold2:#b8861f;--red:#c8102e;--kg:#2fb466;--ky:#f2c511;--kt:#3cbcb3;--coral:#f28b6b;--tmax:clamp(740px,calc((100vh - 380px)*1.93),2200px);--tw:min(96vw,var(--tmax));--cw:clamp(46px,calc(var(--tw)*.064),140px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{background:radial-gradient(120% 70% at 50% 0%,#12332f 0%,#071816 55%,#030a09 100%);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{background:radial-gradient(120% 70% at 50% 0%,#15301f 0%,#08160e 55%,#030806 100%);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:3px}
 .bc{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif}
@@ -71,12 +71,18 @@ a{color:inherit;text-underline-offset:3px}
 .icon:hover{background:rgba(255,255,255,.08)}
 /* table */
 .stage{padding:2px max(2vw,6px) 0}
-.rail{position:relative;max-width:var(--tmax);margin:0 auto;aspect-ratio:16/8.3;min-height:330px;border-radius:36px 36px 50% 50%/36px 36px 33% 33%;padding:16px;background:linear-gradient(180deg,#4a301d 0%,#2a190e 30%,#170d06 100%);box-shadow:0 34px 70px rgba(0,0,0,.65),inset 0 2px 1px rgba(255,255,255,.14),inset 0 -10px 24px rgba(0,0,0,.7)}
-.rail::before{content:"";position:absolute;inset:6px;border-radius:32px 32px 50% 50%/32px 32px 33% 33%;border:1.5px dashed rgba(255,220,170,.18);pointer-events:none}
-.felt{position:absolute;inset:16px;border-radius:24px 24px 50% 50%/24px 24px 32% 32%;background:radial-gradient(90% 70% at 50% 30%,#35c3b0 0%,#1aa596 30%,#10867a 62%,#0a6157 100%);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,0,0,.4),inset 0 0 90px rgba(0,0,0,.5)}
-.felt::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.28;mix-blend-mode:overlay;pointer-events:none}
-.felt::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 40%,rgba(255,255,255,.10),transparent 70%);pointer-events:none}
-.print{position:absolute;left:0;top:7%;width:100%;height:auto;pointer-events:none}
+.rail{position:relative;max-width:var(--tmax);margin:0 auto;aspect-ratio:16/8.3;min-height:330px}
+/* The table is drawn on a tilted plane, as a camera at the players' side sees it: wood rail, cloth and the printed arcs (.tbl).
+   Cards, chips and labels stay flat on top of it (.felt), so they read well and their animations need no 3D. TableView.tilt()
+   sets --ph (the plane's height, so that after the tilt it fills the box again) and --P (the camera distance) from the box. */
+:root{--tilt:24deg;--pk:1.6}
+.tbl{position:absolute;left:0;right:0;bottom:0;height:var(--ph,128%);padding:16px;transform-origin:50% 100%;transform:perspective(var(--P,1800px)) rotateX(var(--tilt));border-radius:36px 36px 50% 50%/36px 36px 60% 60%;background:radial-gradient(120% 80% at 50% 100%,#a65c2b 0%,#7a3b18 40%,#4a220c 100%);box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 3px 2px rgba(255,214,170,.38),inset 0 -8px 16px rgba(0,0,0,.45);pointer-events:none}
+.tbl::before{content:"";position:absolute;inset:5px;border-radius:32px 32px 50% 50%/32px 32px 60% 60%;border:1.5px solid rgba(255,214,170,.2)}
+.cloth{position:absolute;inset:16px;border-radius:24px 24px 50% 50%/24px 24px 60% 60%;background:radial-gradient(85% 70% at 50% 22%,#2ba45d 0%,#1f8d4c 34%,#17773f 64%,#0f5b2f 100%);overflow:hidden;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 0 80px rgba(0,0,0,.42)}
+.cloth::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.26;mix-blend-mode:overlay}
+.cloth::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 35%,rgba(255,255,240,.10),transparent 70%)}
+.felt{position:absolute;inset:16px}
+.print{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}
 .print text{font-family:"Barlow Condensed",sans-serif;font-weight:800}
 .rack{position:absolute;top:0;left:50%;translate:-50% 0;display:flex;justify-content:center;gap:3px;min-width:calc(var(--cw)*2.6);padding:calc(9px + clamp(10.5px,var(--cw)*.135,15px)) 8px 8px;background:linear-gradient(180deg,#1b1b1b,#0b0b0b);border-radius:0 0 12px 12px;box-shadow:0 6px 14px rgba(0,0,0,.45);z-index:1}
 .tube{display:block;width:calc(var(--cw)*.36);height:calc(var(--cw)*.66);border-radius:6px;background:repeating-linear-gradient(0deg,var(--c) 0 5px,rgba(0,0,0,.45) 5px 6px,var(--c) 6px 9px,rgba(255,255,255,.5) 9px 10px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 3px 0 4px rgba(255,255,255,.25),inset -3px 0 4px rgba(0,0,0,.35)}
@@ -95,6 +101,8 @@ a{color:inherit;text-underline-offset:3px}
 .seat.s0{left:4%;bottom:15%}
 .seat.s1{left:36%;bottom:3%}
 .seat.s2{right:4%;bottom:15%}
+.lbl{display:contents}
+.chairs{display:none}
 /* seats by the number of players (data-seats on :root, from TableView.render): empty seats go, the rest spread out,
    and the cards grow: alone the dealer's cards and yours as far as the table height allows (--zfit from TableView.fit),
    two players by 15%. --cwb carries the size before the zoom. */
@@ -169,11 +177,11 @@ a{color:inherit;text-underline-offset:3px}
 .stk svg{width:1.05em;height:1.05em}
 .stk>*{animation:stk .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes stk{from{transform:scale(.3);opacity:0}60%{transform:scale(1.25)}}
-.tb{display:inline-block;font:700 clamp(14px,calc(var(--cw)*.175),22px)/1.35 Barlow,sans-serif;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:1px 10px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.tb.win{background:var(--kg);color:#04210f}
-.tb.lose{background:#6a1626}
-.tb.push{background:#4f5b5a}
-.tb.bj{background:linear-gradient(180deg,#ffe58a,#e9b230);color:#2a1a00}
+.tb{display:inline-grid;place-items:center;min-width:2em;height:2em;font:700 clamp(14px,calc(var(--cw)*.175),22px)/1 Barlow,sans-serif;background:#0c100f;color:#fff;border:2px solid rgba(255,255,255,.88);border-radius:999px;padding:0 .5em;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.tb.win{background:var(--kg);color:#04210f;border-color:transparent}
+.tb.lose{background:#6a1626;border-color:transparent}
+.tb.push{background:#4f5b5a;border-color:transparent}
+.tb.bj{background:linear-gradient(180deg,#ffe58a,#e9b230);color:#2a1a00;border-color:transparent}
 /* banners and fx */
 .banner{position:absolute;left:50%;top:18%;translate:-50% 0;font:800 clamp(18px,calc(var(--cw)*.38),46px)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;white-space:nowrap;padding:6px 14px;border-radius:12px;pointer-events:none;opacity:0;z-index:5}
 .banner.show{animation:pop 1.7s cubic-bezier(.2,.8,.2,1) both}
@@ -353,7 +361,7 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 .play{min-height:60px;padding:10px 54px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e2a92b);color:#2a1a00;font:800 26px "Barlow Condensed",sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 5px 0 #8a5f0e,0 0 40px rgba(243,197,82,.45);animation:glow 2.2s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 5px 0 #8a5f0e,0 0 60px rgba(243,197,82,.75)}}
 .sp-sub{margin:16px 0 0;color:var(--mute);font-size:14px}
-@media(max-width:720px){.topbar{gap:6px 10px}.brand span{display:none}.brand svg{width:32px;height:32px}.modes{order:5}.kpi.acc,#st-ex{order:6}.kpi.acc b,#st-ex b{font-size:20px}.icon{width:40px;height:40px}:root{--cw:clamp(36px,10vw,50px)}.rail{aspect-ratio:auto;min-height:560px;padding:10px;border-radius:26px 26px 46% 46%/26px 26px 18% 18%}.rail::before{border-radius:22px 22px 46% 46%/22px 22px 18% 18%}.felt{inset:10px;border-radius:18px 18px 46% 46%/18px 18px 17% 17%}.seat{width:33%}.seat.s0{left:0;bottom:17%}.seat.s1{left:33.5%;bottom:3%}.seat.s2{right:0;bottom:17%}.hands{gap:6px}.sl{font-size:12px;padding:1px 6px}.act b{font-size:20px}.act{min-height:56px}.kpi b{font-size:22px}.kpi.bank b{font-size:26px}.brand b{font-size:22px}.print{top:12%}}
+@media(max-width:720px){.topbar{gap:6px 10px}.brand span{display:none}.brand svg{width:32px;height:32px}.modes{order:5}.kpi.acc,#st-ex{order:6}.kpi.acc b,#st-ex b{font-size:20px}.icon{width:40px;height:40px}:root{--cw:clamp(36px,10vw,50px)}.rail{aspect-ratio:auto;min-height:560px}.tbl{padding:10px;border-radius:26px 26px 46% 46%/26px 26px 18% 18%}.tbl::before{border-radius:22px 22px 46% 46%/22px 22px 18% 18%}.cloth{inset:10px;border-radius:18px 18px 46% 46%/18px 18px 17% 17%}.felt{inset:10px}.seat{width:33%}.seat.s0{left:0;bottom:17%}.seat.s1{left:33.5%;bottom:3%}.seat.s2{right:0;bottom:17%}.hands{gap:6px}.sl{font-size:12px;padding:1px 6px}.act b{font-size:20px}.act{min-height:56px}.kpi b{font-size:22px}.kpi.bank b{font-size:26px}.brand b{font-size:22px}.print{top:12%}}
 @media(max-width:480px){.act span,.act kbd{display:none}.act{grid-template-columns:minmax(0,1fr);text-align:center}.nxt{grid-template-columns:minmax(0,1fr)}.nxt .act{min-height:54px}}
 .kpi.rb,.kpi.rtp{border:0;background:transparent;padding:0;text-align:left;color:inherit;cursor:pointer;font:inherit}
 .kpi.rb b.gp{color:#9ef0b9}.kpi.rb b.gn{color:#ffb4a6}
@@ -441,10 +449,36 @@ body{-webkit-tap-highlight-color:transparent}
 .hh{padding-top:max(14px,env(safe-area-inset-top))}.hwrap{padding-bottom:max(40px,env(safe-area-inset-bottom))}
 @media(hover:none){.act:hover:not(:disabled){filter:none;transform:none}.cbtn:hover{transform:none}.icon:hover{background:rgba(0,0,0,.3)}.ghost:hover{background:rgba(255,255,255,.04)}}
 @media(pointer:coarse){.act kbd,.kh,.popk{display:none}}
+/* Desktop: the seats of a live table on an arc along the rail. data-p numbers them from first base (the dealer's left, on the
+   right of the screen, played first) to 7; empty ones show a "sit" mark. You sit in the middle (4), Player 1 on 2, Player 2 on 6.
+   Each seat's cards turn toward the dealer (--a), their totals stay upright. Betting circles are ellipses: they lie on the table. */
+@media(min-width:601px) and (min-height:521px){
+  .chairs{display:block;position:absolute;inset:0;pointer-events:none}
+  .chair{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:calc(var(--cw)*1.2);aspect-ratio:1.3;border-radius:50%;background:rgba(3,38,20,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);display:grid;place-items:center}
+  .chair svg{width:44%;height:56%;color:#f2a54a}
+  [data-p="1"]{--x:89.8%;--y:54.4%;--a:-35deg}[data-p="2"]{--x:79%;--y:74.4%;--a:-25deg}[data-p="3"]{--x:64.9%;--y:84.1%;--a:-14deg}[data-p="4"]{--x:50%;--y:87%;--a:0deg}
+  [data-p="5"]{--x:35.1%;--y:84.1%;--a:14deg}[data-p="6"]{--x:21%;--y:74.4%;--a:25deg}[data-p="7"]{--x:10.2%;--y:54.4%;--a:35deg}
+  :root[data-seats] .seats>.seat{left:var(--x);right:auto;top:var(--y);bottom:auto;width:26%;translate:-50% calc(-100% + var(--cw)*.6/1.3)}
+  :root[data-seats="1"] .seats>.seat.s1{width:50%}
+  .seat.empty{display:none}
+  .spot,.sbs,.insc{aspect-ratio:1.3}
+  .lbl{display:grid;justify-items:center;gap:4px;position:absolute;top:100%;left:50%;translate:-50% 0;margin-top:5px;width:max-content}
+  .seat .hands{rotate:var(--a,0deg)}
+  .seat .bw{rotate:calc(-1*var(--a,0deg))}
+  /* the dealer's total and yours beside the cards (split hands keep theirs underneath, like the other players) */
+  .dealer .bw{position:absolute;left:100%;bottom:0;margin-left:8px}
+  .seat.s1 .hands:not(.two):not(.many) .hand{position:relative}
+  .seat.s1 .hands:not(.two):not(.many) .bw{position:absolute;left:100%;bottom:5px;margin-left:8px}
+  .shoe{right:9%;top:5%}.discard{left:9%;top:5%}
+}
 /* phone, portrait: bankroll, table, one-line coach and the controls fill one screen; stats and mode sit below it (scroll) */
 .mstat{display:none}
 @media(max-width:600px){
   /* --R: table height left over after the bar, coach and controls; --cx: room for the count line when it is shown */
+  :root{--tilt:10deg;--pk:1.8}
+  .shoe{right:6%}.discard{left:6%}
+  /* the other players' cards turn a little toward the dealer, their totals stay upright */
+  .seat.s0 .hands{rotate:8deg}.seat.s2 .hands{rotate:-8deg}.seat.s0 .bw{rotate:-8deg}.seat.s2 .bw{rotate:8deg}
   :root{--R:clamp(290px,calc(var(--vh,100svh) - 222px - var(--cx,0px) - env(safe-area-inset-top) - env(safe-area-inset-bottom)),720px);--cw:clamp(36px,min(14.2vw,calc((var(--R) - 190px)/4.2)),66px)}
   :root:has(#cnt b){--cx:25px}
   .topbar{flex-wrap:nowrap;gap:8px;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:3px}
@@ -524,7 +558,9 @@ body{-webkit-tap-highlight-color:transparent}
 @media(max-width:600px) and (max-height:700px){.shoe .tlab,.discard .tlab{display:none}}
 /* phone, landscape: table on the left, controls on the right */
 @media(orientation:landscape) and (max-height:520px){
-  :root{--tw:58vw;--cw:clamp(30px,calc(var(--tw)*.062),54px)}
+  :root{--tw:58vw;--cw:clamp(30px,calc(var(--tw)*.062),54px);--tilt:18deg}
+  .shoe{right:7%}.discard{left:7%}
+  .seat.s0 .hands{rotate:10deg}.seat.s2 .hands{rotate:-10deg}.seat.s0 .bw{rotate:-10deg}.seat.s2 .bw{rotate:10deg}
   body{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,36vw,380px);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100svh}
   .topbar{grid-column:1/-1;max-width:none;width:100%;flex-wrap:nowrap;gap:10px 14px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:2px}
   .brand div,.brand span{display:none}.brand svg{width:30px;height:30px}
@@ -534,9 +570,11 @@ body{-webkit-tap-highlight-color:transparent}
   .dealer{top:calc(var(--cw)*.4 + 12px);gap:2px}.kpi.bank b{font-size:22px}
   .icon{width:36px;height:36px}
   .stage{grid-column:1;grid-row:2;padding-top:2px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
-  .rail{height:100%;min-height:0;aspect-ratio:auto;max-width:none;padding:10px;border-radius:26px 26px 46% 46%/26px 26px 28% 28%}
-  .rail::before{border-radius:22px 22px 46% 46%/22px 22px 28% 28%}
-  .felt{inset:10px;border-radius:18px 18px 46% 46%/18px 18px 27% 27%}
+  .rail{height:100%;min-height:0;aspect-ratio:auto;max-width:none}
+  .tbl{padding:10px;border-radius:26px 26px 46% 46%/26px 26px 28% 28%}
+  .tbl::before{border-radius:22px 22px 46% 46%/22px 22px 28% 28%}
+  .cloth{inset:10px;border-radius:18px 18px 46% 46%/18px 18px 27% 27%}
+  .felt{inset:10px}
   .print{top:4%}
   .seat{width:31%}.seat.s0{left:1%;bottom:12%}.seat.s1{left:34.5%;bottom:2%}.seat.s2{right:1%;bottom:12%}
   :root[data-seats="1"] .seat.s1{left:20%;width:60%}
@@ -599,16 +637,14 @@ body{-webkit-tap-highlight-color:transparent}
 
 <main class="stage">
   <div class="rail">
+    <div class="tbl" aria-hidden="true"><div class="cloth"><svg class="print" viewBox="0 0 1000 656" aria-hidden="true">
+        <defs><path id="p1" d="M150 30 A350 327 0 0 0 850 30"/><path id="p2" d="M128 40 A372 346 0 0 0 872 40"/><path id="p3" d="M70 60 A430 410 0 0 0 930 60"/></defs>
+        <path d="M188 0 A312 312 0 0 0 812 0" fill="none" stroke="#f3c552" stroke-opacity=".75" stroke-width="2.5"/>
+        <text font-size="33" fill="#f6f1e2" letter-spacing="3"><textPath href="#p1" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text>
+        <text font-size="19" fill="#e9f5ec" fill-opacity=".8" letter-spacing="1.5"><textPath href="#p2" startOffset="50%" text-anchor="middle" id="ruleTxt">Dealer must draw to 16 and stand on all 17s</textPath></text>
+        <text font-size="50" fill="#f7d21e" letter-spacing="5" stroke="#0b4424" stroke-width="3" paint-order="stroke"><textPath href="#p3" startOffset="50%" text-anchor="middle">INSURANCE PAYS 2 TO 1</textPath></text>
+      </svg></div></div>
     <div class="felt" id="felt">
-      <svg class="print" viewBox="0 0 1000 560" aria-hidden="true">
-        <defs><path id="p1" d="M240 160 Q500 372 760 160"/><path id="p2" d="M210 200 Q500 422 790 200"/><path id="p3" d="M150 246 Q500 512 850 246"/></defs>
-        <path d="M150 246 Q500 512 850 246" fill="none" stroke="#0c4a4b" stroke-opacity=".7" stroke-width="56"/>
-        <path d="M150 246 Q500 512 850 246" fill="none" stroke="#f3c552" stroke-opacity=".35" stroke-width="1.5" transform="translate(0 -28)"/>
-        <path d="M150 246 Q500 512 850 246" fill="none" stroke="#f3c552" stroke-opacity=".35" stroke-width="1.5" transform="translate(0 28)"/>
-        <text font-size="36" fill="#f5e04a" letter-spacing="3"><textPath href="#p1" startOffset="50%" text-anchor="middle">BLACKJACK PAYS 3 TO 2</textPath></text>
-        <text font-size="21" fill="#c8f6ee" fill-opacity=".85" letter-spacing="1.5"><textPath href="#p2" startOffset="50%" text-anchor="middle" id="ruleTxt">Dealer must draw to 16 and stand on all 17s</textPath></text>
-        <text font-size="25" fill="#ffffff" fill-opacity=".92" letter-spacing="7" dy="9"><textPath href="#p3" startOffset="50%" text-anchor="middle">INSURANCE PAYS 2 TO 1</textPath></text>
-      </svg>
       <div class="rack" id="rack" aria-hidden="true"><i class="tube c500"></i><i class="tube c100"></i><i class="tube c100"></i><i class="tube c25"></i><i class="tube c25"></i><i class="tube c10"></i><i class="tube c5"></i><i class="tube c5"></i></div>
       <div class="house" id="house"></div>
       <div class="discard"><div class="trayb" id="discard"><i id="trayFill" style="height:0%"></i></div><span class="tlab" id="trayTxt">Discard</span></div>
@@ -1513,11 +1549,13 @@ const Chips={
 /* ---------- the felt: seats, cards (keyed and animated), shoe, discard tray, banners ---------- */
 const TableView={
   seats:[], // the seat elements, by seat number
+  pos:{0:6,1:4,2:2}, // where each seat sits on the desktop arc (data-p): Player 1 on 2, you in the middle, Player 2 on 6
   spot(i){return TableView.seats[i]&&TableView.seats[i].querySelector('.spot')},
   side(k){return document.querySelector(`.sbs[data-sb=${k}]`)},
   bank(){return $('#s-bank')},
   build(){
-    $('#seats').innerHTML=[0,1,2].map(i=>`<div class="seat s${i}${i===1?' me':''}" data-i="${i}"><div class="hands"></div><div class="spot"><div class="stack"></div><div class="insc" hidden></div>${i===1?SIDE.map(x=>`<div class="sbs ${x[0]}" data-sb="${x[0]}" hidden><em>${x[0]==='pp'?'PP':'21+3'}</em><div class="stack"></div><span></span><i class="srt"></i></div>`).join(''):''}</div><span class="sl"></span><span class="sx"><span class="stk"></span><span class="rtx"></span></span><span class="spl"></span><div class="banner" aria-hidden="true"></div></div>`).join('');
+    const sit='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4.2 3.7-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/></svg>';
+    $('#seats').innerHTML=`<div class="chairs" aria-hidden="true">${[1,2,3,4,5,6,7].map(p=>`<span class="chair" data-p="${p}">${sit}</span>`).join('')}</div>`+[0,1,2].map(i=>`<div class="seat s${i}${i===1?' me':''}" data-i="${i}" data-p="${TableView.pos[i]}"><div class="hands"></div><div class="spot"><div class="stack"></div><div class="insc" hidden></div>${i===1?SIDE.map(x=>`<div class="sbs ${x[0]}" data-sb="${x[0]}" hidden><em>${x[0]==='pp'?'PP':'21+3'}</em><div class="stack"></div><span></span><i class="srt"></i></div>`).join(''):''}</div><div class="lbl"><span class="sl"></span><span class="sx"><span class="stk"></span><span class="rtx"></span></span><span class="spl"></span></div><div class="banner" aria-hidden="true"></div></div>`).join('');
     TableView.seats=[...document.querySelectorAll('#seats .seat')];
   },
   sync(box,cards,hand,newEls){
@@ -1553,6 +1591,24 @@ const TableView={
     const z=Math.max(1,Math.min(1.5,(room-52)/(2.8*cw),innerWidth*.25/cw));
     if(Math.abs(z-z0)>.005||!R.style.getPropertyValue('--zfit'))R.style.setProperty('--zfit',z.toFixed(3));
   },
+  /* The table plane tilts back by --tilt, seen from --pk table widths away (both may change with the screen); --ph makes it tall
+     enough to fill the box again after the tilt: h·P / (P·cos t − h·sin t). */
+  tiltKey:'',
+  tilt(){
+    const r=$('.rail'),w=r.offsetWidth,h=r.offsetHeight,key=`${w}x${h}|${innerWidth}x${innerHeight}`;
+    if(!w||!h||key===TableView.tiltKey)return;TableView.tiltKey=key;
+    const cs=getComputedStyle(document.documentElement),t=(parseFloat(cs.getPropertyValue('--tilt'))||0)*Math.PI/180,P=(parseFloat(cs.getPropertyValue('--pk'))||1.6)*w;
+    r.style.setProperty('--P',Math.round(P)+'px');r.style.setProperty('--ph',(100*P/(P*Math.cos(t)-h*Math.sin(t))).toFixed(2)+'%');
+  },
+  // a move measured on the screen, as the translate() of a card that sits turned (seat on the arc, a double) or scaled (splits)
+  loc(el,dx,dy){
+    if(!dx&&!dy)return [0,0];
+    const h=el.closest('.hands');let a=0;
+    for(const e of [h,el])if(e){const r=parseFloat(getComputedStyle(e).rotate);if(r)a+=r}
+    const f=(h&&h._fit)||1;if(!a&&f===1)return [dx,dy];
+    const c=Math.cos(a*Math.PI/180),n=Math.sin(a*Math.PI/180);
+    return [(dx*c+dy*n)/f,(dy*c-dx*n)/f];
+  },
   /* Simple view: names, bets, streaks and totals only; RTP, profit and the house show at the end of a hand. Detailed: always. */
   view(){
     const d=S.view==='detail',b=$('#btnView');document.documentElement.dataset.view=d?'detail':'simple';
@@ -1569,7 +1625,8 @@ const TableView={
     if(dl.length){const sh=dl.filter(Cards.shown);dt.hidden=!sh.length;if(sh.length<dl.length){if(sh.length===1){const v=val(sh[0]);dt.textContent=v===11?'A':String(v)}else if(sh.length)dt.textContent=String(tot(sh).t)}else{const {t}=tot(dl);dt.textContent=t>21?'Bust':isBJ(dl)?'BJ':String(t)}}else dt.hidden=true;
     const present=G.ord||Game.order();
     if(document.documentElement.dataset.seats!==String(present.length))document.documentElement.dataset.seats=present.length;
-    TableView.fit();
+    TableView.tilt();TableView.fit();
+    document.querySelectorAll('.chair').forEach(c=>{const t=present.some(i=>TableView.pos[i]===+c.dataset.p);if(c.hidden!==t)c.hidden=t});
     [0,1,2].forEach(i=>{
       const el=TableView.seats[i],s=G.seats[i],on=present.includes(i),me=i===1;
       el.classList.toggle('empty',!on);
@@ -1617,13 +1674,13 @@ const TableView={
     Cards.els.forEach((el,uid)=>{
       if(!el.isConnected||newEls.includes(el)) return;
       const b=before.get(uid);if(!b) return;
-      const a=el.getBoundingClientRect(),dx=b.left-a.left,dy=b.top-a.top;
+      const a=el.getBoundingClientRect(),[dx,dy]=TableView.loc(el,b.left-a.left,b.top-a.top);
       if(Math.abs(dx)+Math.abs(dy)>1.5) anim(el,[{transform:`translate(${dx}px,${dy}px)`},{transform:'translate(0,0)'}],{duration:T(320),easing:'cubic-bezier(.2,.7,.2,1)'});
     });
     if(newEls.length){
       const m=center($('#shoeMouth').getBoundingClientRect());
       newEls.forEach((el,n)=>{
-        const a=center(el.getBoundingClientRect()),dx=m.x-a.x,dy=m.y-a.y,dur=T(400);
+        const a=center(el.getBoundingClientRect()),[dx,dy]=TableView.loc(el,m.x-a.x,m.y-a.y),dur=T(400);
         el._flying=true;SND.play('deal',{fast:S.fast,t:T(n*70)/1000,fly:dur/1000});
         anim(el,[{transform:`translate(${dx}px,${dy}px) rotate(-28deg) scale(.82)`},{transform:'translate(0,0) rotate(0) scale(1)'}],{duration:dur,delay:T(n*70),easing:'cubic-bezier(.15,.75,.25,1)',fill:'backwards'}).then(()=>{el._flying=false;if(el._card&&el._card.up){Cards.flip(el);TableView.render()}});
       });
@@ -1635,7 +1692,7 @@ const TableView={
     if(els.length){
       const t=center($('#discard').getBoundingClientRect());
       SND.play('sweep',{d:T(430)/1000});
-      await Promise.all(els.map((el,i)=>{const a=center(el.getBoundingClientRect());return anim(el,[{transform:'translate(0,0)',opacity:1},{transform:`translate(${t.x-a.x}px,${t.y-a.y}px) rotate(${Math.round(Math.random()*50-25)}deg) scale(.5)`,opacity:.15}],{duration:T(430),delay:T(i*22),easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'})}));
+      await Promise.all(els.map((el,i)=>{const a=center(el.getBoundingClientRect()),[dx,dy]=TableView.loc(el,t.x-a.x,t.y-a.y);return anim(el,[{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.round(Math.random()*50-25)}deg) scale(.5)`,opacity:.15}],{duration:T(430),delay:T(i*22),easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'})}));
     }
     els.forEach(e=>e.remove());Cards.els.clear();
   },
@@ -2057,7 +2114,7 @@ const Layout={
   // measured only at the top of the page, so the table never resizes while you scroll to the stats
   vh(){if(Layout.w===innerWidth&&scrollY>4)return;Layout.w=innerWidth;document.documentElement.style.setProperty('--vh',innerHeight+'px')},
   init(){
-    Layout.vh();addEventListener('resize',()=>{Layout.vh();TableView.fit()});
+    Layout.vh();addEventListener('resize',()=>{Layout.vh();TableView.tilt();TableView.fit()});
     if(!window.matchMedia)return;
     const m=matchMedia('(max-width:600px)');Layout.place(m.matches);
     if(m.addEventListener)m.addEventListener('change',e=>Layout.place(e.matches));
